@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinLit AI Tutor - Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>FinLit AI</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="ai-tutor">
+                <i class="fas fa-robot"></i>
+                <span>AI Tutor</span>
+            </a>
+            <a href="#" class="nav-item" data-section="lessons">
+                <i class="fas fa-book"></i>
+                <span>Pelajaran</span>
+            </a>
+            <a href="#" class="nav-item" data-section="progress">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress</span>
+            </a>
+            <a href="#" class="nav-item" data-section="tools">
+                <i class="fas fa-calculator"></i>
+                <span>Tools Keuangan</span>
+            </a>
+            <a href="#" class="nav-item" data-section="community">
+                <i class="fas fa-users"></i>
+                <span>Komunitas</span>
+            </a>
+            <a href="#" class="nav-item" data-section="settings">
+                <i class="fas fa-cog"></i>
+                <span>Pengaturan</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name" id="userName">Demo User</span>
+                    <span class="user-level">Level Pemula</span>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Cari pelajaran, topik...">
+                </div>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-menu">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%234facfe'/%3E%3Ctext x='20' y='26' text-anchor='middle' fill='white' font-size='16' font-weight='bold'%3EDU%3C/text%3E%3C/svg%3E" alt="User" class="user-avatar">
+                </div>
+            </div>
+        </header>
+        
+        <!-- Dashboard Content -->
+        <div class="content" id="content">
+            <!-- Dashboard Section -->
+            <div class="section active" id="dashboard">
+                <div class="welcome-card">
+                    <div class="welcome-content">
+                        <h2>Selamat Datang Kembali! 👋</h2>
+                        <p>Mari lanjutkan perjalanan literasi keuangan Anda hari ini</p>
+                        <button class="cta-btn">
+                            <i class="fas fa-play"></i>
+                            Lanjutkan Belajar
+                        </button>
+                    </div>
+                    <div class="welcome-illustration">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>12</h3>
+                            <p>Pelajaran Selesai</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>850</h3>
+                            <p>Poin Earned</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>7</h3>
+                            <p>Hari Berturut</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>2.5</h3>
+                            <p>Jam Belajar</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="progress-card">
+                        <h3>Progress Belajar</h3>
+                        <div class="progress-item">
+                            <span>Dasar-dasar Keuangan</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span>Investasi & Saham</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                            <span>60%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span>Perencanaan Keuangan</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%"></div>
+                            </div>
+                            <span>40%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3>Aktivitas Belajar</h3>
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="recent-activities">
+                    <h3>Aktivitas Terbaru</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Menyelesaikan "Pengantar Investasi"</h4>
+                                <p>2 jam yang lalu</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Mendapat badge "Investor Pemula"</h4>
+                                <p>1 hari yang lalu</p>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Bertanya di forum komunitas</h4>
+                                <p>2 hari yang lalu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- AI Tutor Section -->
+            <div class="section" id="ai-tutor">
+                <div class="ai-chat-container">
+                    <div class="chat-header">
+                        <div class="ai-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="ai-info">
+                            <h3>FinLit AI Assistant</h3>
+                            <p>Siap membantu Anda belajar keuangan</p>
+                        </div>
+                        <div class="chat-controls">
+                            <button class="voice-btn" id="voiceBtn">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="clear-btn" onclick="clearChat()">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>Halo! Saya adalah AI Tutor Anda. Saya siap membantu Anda mempelajari berbagai topik keuangan. Apa yang ingin Anda pelajari hari ini?</p>
+                                <div class="message-actions">
+                                    <button class="speak-btn" onclick="speakMessage(this)">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-questions">
+                        <h4>Pertanyaan Populer:</h4>
+                        <div class="question-chips">
+                            <button class="question-chip" onclick="askQuestion('Apa itu investasi?')">Apa itu investasi?</button>
+                            <button class="question-chip" onclick="askQuestion('Bagaimana cara menabung yang efektif?')">Cara menabung efektif?</button>
+                            <button class="question-chip" onclick="askQuestion('Apa perbedaan saham dan obligasi?')">Saham vs Obligasi?</button>
+                            <button class="question-chip" onclick="askQuestion('Bagaimana merencanakan dana darurat?')">Dana darurat?</button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <div class="input-container">
+                            <input type="text" id="chatInput" placeholder="Tanyakan tentang keuangan..." onkeypress="handleChatKeyPress(event)">
+                            <button class="send-btn" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Other sections will be added here -->
+            <div class="section" id="lessons">
+                <h2>Pelajaran akan segera tersedia</h2>
+            </div>
+            
+            <div class="section" id="progress">
+                <h2>Progress tracking akan segera tersedia</h2>
+            </div>
+            
+            <div class="section" id="tools">
+                <h2>Financial tools akan segera tersedia</h2>
+            </div>
+            
+            <div class="section" id="community">
+                <h2>Community features akan segera tersedia</h2>
+            </div>
+            
+            <div class="section" id="settings">
+                <h2>Settings akan segera tersedia</h2>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
